@@ -6,12 +6,12 @@ FieldGuide Offline is a portable USB emergency and survival web app. Copy the fo
 
 1. Copy this repository folder onto a USB drive (or any local folder).
 2. Plug the drive into a Windows, Mac, or Linux computer.
-3. Open `index.html` directly in Chrome, Edge, Safari, or Firefox. Double-click the file, or right-click it and choose **Open with** your browser.
-4. Keep `index.html`, `styles.css`, `app.js`, `phase3.js`, `data/`, and `images/` together in the same folder.
+3. Open `"Survival Guide.html"` directly in Chrome, Edge, Safari, or Firefox. Double-click the file, or right-click it and choose **Open with** your browser.
+4. Keep `"Survival Guide.html"`, `styles.css`, `app.js`, `phase3.js`, `data/`, and `images/` together in the same folder.
 
-Zero internet and zero installs are needed. The app loads its styles, scripts, data, and photos from the same folder as `index.html`.
+Zero internet and zero installs are needed. The app loads its styles, scripts, data, and photos from the same folder as `"Survival Guide.html"`.
 
-JavaScript must be enabled in the browser. On a phone or tablet, copy the folder to the device and open `index.html` with a browser that can read local files. A computer is the most reliable way to run it from USB.
+JavaScript must be enabled in the browser. On a phone or tablet, copy the folder to the device and open `"Survival Guide.html"` with a browser that can read local files. A computer is the most reliable way to run it from USB.
 
 `README.txt` is the short on-drive guide that ships with the app.
 
@@ -54,7 +54,7 @@ FieldGuide Offline is general emergency information for times when professional 
 
 | Path | Role |
 | --- | --- |
-| `index.html` | Open this file to start the app. |
+| `"Survival Guide.html"` | Open this file to start the app. |
 | `styles.css` | Appearance and themes. |
 | `app.js` | App logic, search, and calculators. |
 | `phase3.js` | Go bag, sanitation, utilities, comms, navigation, weather, and family card. |

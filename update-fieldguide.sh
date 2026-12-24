@@ -94,7 +94,7 @@ if ! extract_zip "${WORK}/main.zip" "${WORK}/extracted"; then
 fi
 
 SRC=""
-if [[ -f "${WORK}/extracted/index.html" && -f "${WORK}/extracted/app.js" ]]; then
+if [[ -f "${WORK}/extracted/Survival Guide.html" && -f "${WORK}/extracted/app.js" ]]; then
   SRC="${WORK}/extracted"
 else
   while IFS= read -r -d '' candidate; do
@@ -103,11 +103,11 @@ else
       SRC="${dir}"
       break
     fi
-  done < <(find "${WORK}/extracted" -name index.html -type f -print0)
+  done < <(find "${WORK}/extracted" -name "Survival Guide.html" -type f -print0)
 fi
 
-if [[ -z "${SRC}" || ! -f "${SRC}/index.html" || ! -f "${SRC}/app.js" ]]; then
-  fail "The download did not contain index.html and app.js."
+if [[ -z "${SRC}" || ! -f "${SRC}/Survival Guide.html" || ! -f "${SRC}/app.js" ]]; then
+  fail "The download did not contain 'Survival Guide.html' and app.js."
 fi
 
 echo "Download checked. Updating files..."
@@ -151,10 +151,15 @@ if [[ -f "${SCRIPT_DIR}/update-fieldguide.sh" ]]; then
   chmod +x "${SCRIPT_DIR}/update-fieldguide.sh" || true
 fi
 
+# Remove the old entry file so an older USB drive does not keep both.
+if [[ -f "${SCRIPT_DIR}/index.html" ]]; then
+  rm -f "${SCRIPT_DIR}/index.html"
+fi
+
 # chmod on ExFAT can create AppleDouble files, so clean those up last.
 find "${SCRIPT_DIR}" \( -name '._*' -o -name '.DS_Store' \) -type f -delete 2>/dev/null || true
 
 echo
 echo "Update complete. FieldGuide Offline in this folder is now up to date."
-echo "Open index.html to use the guide. It still works with no internet."
+echo "Open 'Survival Guide.html' to use the guide. It still works with no internet."
 exit 0
