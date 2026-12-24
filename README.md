@@ -15,6 +15,16 @@ JavaScript must be enabled in the browser. On a phone or tablet, copy the folder
 
 `README.txt` is the short on-drive guide that ships with the app.
 
+## How to Update a USB Drive
+
+If you already have FieldGuide Offline on a USB drive and want the latest version, connect the computer to the internet and run the updater for your system. No Git and no extra software are needed. The updater downloads the latest files from this repository and replaces the guide files in the folder. The app itself stays 100% offline during normal use. Only the updater goes online, and only when you run it.
+
+- **Windows**: double-click `Update-FieldGuide.bat`.
+- **Mac**: double-click `Update-FieldGuide.command`. The first time on a Mac, if macOS asks for permission, right-click the file, choose Open, then click Open again. You can also open Terminal, go to this folder, and run `bash update-fieldguide.sh`.
+- **Linux**: open Terminal in this folder and run `./update-fieldguide.sh`.
+
+When it finishes, a message says whether the update worked. If the download fails, your existing files are left unchanged. Check the internet connection and try again. The GitHub repository must be public for this no-login update.
+
 ## Major sections
 
 - **Emergency Triage**: numbered steps for urgent situations from the Home screen.
@@ -51,3 +61,6 @@ FieldGuide Offline is general emergency information for times when professional 
 | `data/` | Content for each section. |
 | `images/` | Plant, look-alike, knot, bite, and rash photos. |
 | `README.txt` | Short offline usage notes for the USB copy. |
+| `Update-FieldGuide.bat` | Windows updater. Double-click to update the USB copy. |
+| `Update-FieldGuide.command` | Mac updater. Double-click to update the USB copy. |
+| `update-fieldguide.sh` | Linux updater. Run it from Terminal to update the USB copy. |
