@@ -33,6 +33,22 @@
     return '<h2>Related</h2><div class="related">' + rel.map(function (r) { return '<a href="' + esc(r[0]) + '">' + esc(r[1]) + "</a>"; }).join("") + "</div>";
   }
 
+  function linksHTML(links) {
+    if (!links) return "";
+    var items = links.items || links;
+    if (!items || !items.length) return "";
+    var h = '<section class="section-box ref-links"><h2>' + esc(links.heading || "Official links") + "</h2>";
+    if (links.note) h += "<p>" + esc(links.note) + "</p>";
+    h += '<ul class="link-list">';
+    items.forEach(function (l) {
+      var url = typeof l === "string" ? l : l.url;
+      if (!/^https:\/\//.test(url || "")) return;
+      var label = typeof l === "string" ? l : (l.label || url);
+      h += '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a><br><span class="link-url">' + esc(url) + "</span></li>";
+    });
+    return h + "</ul></section>";
+  }
+
   // Sections that share one guide layout.
   var SECTIONS = {
     sanitation: { data: D.sanitation || [], title: "Sanitation and Hygiene", lead: "When water and sewer service stop, poor sanitation spreads disease fast. Set up toilets, handwashing, and cleaning early.", back: "All sanitation and hygiene guides" },
@@ -59,6 +75,7 @@
     if (g.notes && g.notes.length) h += '<section class="section-box support"><h2>Good to Know</h2>' + ul(g.notes) + "</section>";
     if (g.donot && g.donot.length) h += '<section class="donot"><h2>DO NOT</h2>' + ul(g.donot) + "</section>";
     if (g.warnings && g.warnings.length) h += '<section class="safety"><h2>Safety Warnings</h2>' + ul(g.warnings) + "</section>";
+    h += linksHTML(g.links);
     h += relatedHTML(g.related);
     return h;
   }
@@ -292,6 +309,7 @@
   function guideTerms(g) {
     var terms = (g.aliases || []).slice();
     (g.sections || []).forEach(function (s) { terms.push(s.heading); terms = terms.concat(s.items || [], s.steps || []); });
+    if (g.links) { if (g.links.heading) terms.push(g.links.heading); (g.links.items || g.links).forEach(function (l) { if (l && l.label) terms.push(l.label); }); }
     var tbl = g.table ? (g.table.rows ? g.table.rows : g.table) : [];
     tbl.forEach(function (r) { terms = terms.concat(r); });
     (g.tables || []).forEach(function (t) { t.rows.forEach(function (r) { terms = terms.concat(r); }); });

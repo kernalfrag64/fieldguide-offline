@@ -349,3 +349,7 @@ html[data-theme="night"] .low-badge { background: #1e0604; color: #ff9070; borde
 @media print {
   body.printing-family .family-page > h1, body.printing-family .family-page > .lead { display: none !important; }
 }
+
+/* ---------- external reference links (opened by the user only) ---------- */
+.link-list li { margin-bottom: 8px; }
+.link-url { font-size: .88rem; color: var(--muted); word-break: break-all; }

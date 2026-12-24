@@ -89,6 +89,61 @@ window.SURVIVAL_DATA.comms = [
   related: [["#/comms/noaa-weather-radio", "NOAA Weather Radio"]]
 },
 {
+  id: "meshtastic", title: "Meshtastic (Off-Grid LoRa Mesh Texting)", group: "Radio",
+  aliases: ["meshtastic", "mesh tastic", "lora", "lora radio", "lora mesh", "mesh network", "mesh radio", "off grid texting", "off-grid messaging", "mesh texting", "915 mhz", "gps location sharing"],
+  summary: "Meshtastic is free, open-source software that turns small, low-power LoRa radios into an off-grid text messaging network. It lets a family send short text messages and share GPS locations with no cell towers, no internet, and no monthly fee.",
+  sections: [
+    { heading: "What Meshtastic is", items: [
+      "Meshtastic is open-source, off-grid, decentralized text messaging and GPS location sharing over low-power LoRa radio waves.",
+      "It works with no cell towers, no internet, and no monthly fee, so it keeps working when phone networks are down or overloaded.",
+      "It is meant for short text messages and location pins, which makes it a good fit for family check-ins during a blackout or disaster."
+    ] },
+    { heading: "How it works", items: [
+      "Each small radio node connects to your phone over Bluetooth, and you type messages in the Meshtastic app. Some nodes have a keypad and screen and can be used on their own without a phone.",
+      "Nodes automatically relay messages hop by hop through nearby nodes, forming a mesh. Each relay can extend the range beyond what one radio can reach alone.",
+      "Messages on a private channel are encrypted, so only radios that share that channel's key can read them.",
+      "Nodes can also share their GPS location, so family members can see where each other are on the app map."
+    ] },
+    { heading: "License and frequency in the US", items: [
+      "In the United States, Meshtastic uses the unlicensed 915 MHz ISM band, so no FCC license is needed.",
+      "Buy radios made for the 915 MHz region. Radios sold for Europe or other regions use different frequencies and will not work with US nodes."
+    ] },
+    { heading: "Range and real-world expectations", items: [
+      "Range depends heavily on line of sight between nodes.",
+      "In town or among trees, expect roughly 1 to 3 miles between nodes.",
+      "With height, such as a hill, rooftop, or upper window, or with clear line of sight, range can be about 5 to 20 miles or more.",
+      "Messages relayed across several hops can travel much farther when other nodes are placed in between.",
+      "Hills, buildings, dense trees, and being indoors shorten range. Test your own area before you rely on it."
+    ] },
+    { heading: "Power and durability", items: [
+      "LoRa radios use very little power. A node can run for days on a small battery, depending on the device and settings.",
+      "A small solar panel can keep a well-placed node running continuously.",
+      "This makes Meshtastic useful during blackouts and for scheduled rally-point check-ins."
+    ] },
+    { heading: "Practical prep tips", items: [
+      "Before an emergency, set up a private, encrypted family channel with its own key (PSK) on every family node, and keep that key private.",
+      "Give each node a clear name so messages show who sent them.",
+      "Test every node, and practice sending messages from home, vehicles, and rally points, before you need it.",
+      "Keep nodes charged, and store a power bank or small solar charger with them.",
+      "Keep expectations realistic: Meshtastic carries short text messages and GPS pins, not voice calls or photos.",
+      "Agree on check-in times and short message formats, such as who you are, where you are, and if you are safe."
+    ] }
+  ],
+  links: {
+    heading: "Official Meshtastic links",
+    note: "These links open the official Meshtastic website when you have internet access. This guide works offline without them.",
+    items: [
+      { label: "Official website", url: "https://meshtastic.org/" },
+      { label: "Introduction and documentation", url: "https://meshtastic.org/docs/introduction/" },
+      { label: "Getting started guide", url: "https://meshtastic.org/docs/getting-started/" },
+      { label: "Downloads and phone apps", url: "https://meshtastic.org/downloads/" },
+      { label: "Web flasher for device firmware", url: "https://flasher.meshtastic.org/" },
+      { label: "Supported hardware and devices", url: "https://meshtastic.org/docs/hardware/devices/" }
+    ]
+  },
+  related: [["#/comms/frs-gmrs", "FRS and GMRS Walkie-Talkie Reference"], ["#/comms/family-plan", "Family Comms and Rally-Point Plan"]]
+},
+{
   id: "family-plan", title: "Family Comms and Rally-Point Plan", group: "Planning",
   aliases: ["family plan", "rally point", "rally-point", "meeting place", "out of state contact", "communication plan", "emergency contact", "text don't call"],
   summary: "Decide ahead of time how your family will contact each other and where you will meet if you cannot get home or phones do not work.",
