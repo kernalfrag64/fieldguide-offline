@@ -106,3 +106,29 @@ phase3.js         Logic for the Phase 3 sections and family card.
 data/             Content for each section.
 images/           Plant, look-alike, knot, bite, and rash pictures.
 README.txt        This file.
+
+HOW TO UPDATE THIS USB DRIVE
+If you were given this USB drive and want the latest version, connect the
+computer to the internet and run the updater for your system. No Git and no
+extra software are needed. The updater downloads the latest files from the
+FieldGuide Offline repository on GitHub and replaces the guide files in this
+folder. The guide itself stays 100% offline during normal use. Only the
+updater goes online, and only when you run it.
+
+- Windows: double-click "Update-FieldGuide.bat".
+- Mac: double-click "Update-FieldGuide.command". The first time on a Mac,
+  if macOS asks for permission, right-click the file, choose Open, then
+  click Open again. You can also open Terminal, go to this folder, and run:
+  bash update-fieldguide.sh
+- Linux: open Terminal in this folder and run:
+  ./update-fieldguide.sh
+  or: bash update-fieldguide.sh
+
+When it finishes, a message says whether the update worked. If the download
+fails, your existing files are left unchanged. Check the internet connection
+and try again. The GitHub repository must be public for this no-login update.
+
+FILES ADDED FOR UPDATES
+Update-FieldGuide.bat       Windows updater. Double-click to update.
+Update-FieldGuide.command   Mac updater. Double-click to update.
+update-fieldguide.sh        Linux updater. Run it from Terminal.
