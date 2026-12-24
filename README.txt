@@ -16,19 +16,19 @@ stored in the "images" folder.
 HOW TO OPEN IT
 1. Plug this USB drive into any Windows, Mac, or Linux computer.
 2. Open the "Survival-Guide" folder.
-3. Double-click "index.html". It opens in your web browser
+3. Double-click "Survival Guide.html". It opens in your web browser
    (Chrome, Edge, Safari, or Firefox).
-4. If it opens in the wrong program, right-click index.html,
+4. If it opens in the wrong program, right-click "Survival Guide.html",
    choose "Open with", and pick your web browser.
 
 No installation, no internet, and no administrator password are needed.
 Keep all the files together in this folder. The "data" folder must stay
-next to index.html.
+next to "Survival Guide.html".
 
 ON A PHONE OR TABLET
 Many phones cannot open web pages directly from a USB drive.
 On a computer it always works. If you want it on a phone, copy the folder
-to the phone and open index.html with a browser app that can read local files.
+to the phone and open "Survival Guide.html" with a browser app that can read local files.
 
 HOW TO USE IT IN AN EMERGENCY
 - The Home screen has big red buttons under "Need Help Right Now?".
@@ -99,7 +99,7 @@ IMPORTANT SAFETY NOTES
   not an equal replacement.
 
 FILES
-index.html        Open this file.
+"Survival Guide.html"  Open this file.
 styles.css        Appearance.
 app.js            App logic, search, and calculators.
 phase3.js         Logic for the Phase 3 sections and family card.

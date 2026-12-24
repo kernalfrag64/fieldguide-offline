@@ -100,12 +100,12 @@ try {
 
   $Source = $null
   $Found = New-Object System.Collections.Generic.List[string]
-  if ((Test-Path -LiteralPath (Join-Path $Extract 'index.html')) -and (Test-Path -LiteralPath (Join-Path $Extract 'app.js'))) {
+  if ((Test-Path -LiteralPath (Join-Path $Extract 'Survival Guide.html')) -and (Test-Path -LiteralPath (Join-Path $Extract 'app.js'))) {
     $Found.Add($Extract)
   }
   Get-ChildItem -LiteralPath $Extract -Directory -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object {
     $dir = $_.FullName
-    if ((Test-Path -LiteralPath (Join-Path $dir 'index.html')) -and (Test-Path -LiteralPath (Join-Path $dir 'app.js'))) {
+    if ((Test-Path -LiteralPath (Join-Path $dir 'Survival Guide.html')) -and (Test-Path -LiteralPath (Join-Path $dir 'app.js'))) {
       $Found.Add($dir)
     }
   }
@@ -113,7 +113,7 @@ try {
     $Source = $Found | Sort-Object { $_.Length } | Select-Object -First 1
   }
   if (-not $Source) {
-    Stop-Update 'The download did not contain index.html and app.js.'
+    Stop-Update 'The download did not contain Survival Guide.html and app.js.'
   }
 
   Write-Host 'Download checked. Updating files...'
@@ -147,9 +147,13 @@ try {
   }
 
   if (-not $CopyFailed) {
+    $Legacy = Join-Path $Target 'index.html'
+    if (Test-Path -LiteralPath $Legacy -PathType Leaf) {
+      Remove-Item -LiteralPath $Legacy -Force
+    }
     Write-Host ''
     Write-Host 'Update complete. FieldGuide Offline in this folder is now up to date.'
-    Write-Host 'Open index.html to use the guide. It still works with no internet.'
+    Write-Host 'Open Survival Guide.html to use the guide. It still works with no internet.'
     $Code = 0
   }
 } catch {
