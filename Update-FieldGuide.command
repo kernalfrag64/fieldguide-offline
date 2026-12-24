@@ -145,6 +145,23 @@ fi
 # chmod on ExFAT can create AppleDouble files, so clean those up last.
 find "${SCRIPT_DIR}" \( -name '._*' -o -name '.DS_Store' \) -type f -delete 2>/dev/null || true
 
+# Apply the survival logo as the Finder icon for the guide on macOS.
+# This runs after the AppleDouble cleanup above, because on ExFAT the custom
+# icon is stored in the hidden ._ file next to the guide.
+# Best effort only: a failure here never fails the update.
+if [[ "$(uname -s 2>/dev/null)" == "Darwin" ]] && command -v osascript >/dev/null 2>&1 \
+  && [[ -f "${SCRIPT_DIR}/images/fieldguide-icon.png" && -f "${SCRIPT_DIR}/Survival Guide.html" ]]; then
+  osascript -l JavaScript - "${SCRIPT_DIR}/images/fieldguide-icon.png" "${SCRIPT_DIR}/Survival Guide.html" >/dev/null 2>&1 <<'JXA' || true
+ObjC.import('AppKit');
+function run(argv) {
+  var icon = $.NSImage.alloc.initWithContentsOfFile(argv[0]);
+  if (icon.isNil()) { return 'no icon'; }
+  var ok = $.NSWorkspace.sharedWorkspace.setIconForFileOptions(icon, argv[1], 0);
+  return ok ? 'ok' : 'failed';
+}
+JXA
+fi
+
 echo
 echo "Update complete. FieldGuide Offline in this folder is now up to date."
 echo "Open 'Survival Guide.html' to use the guide. It still works with no internet."
