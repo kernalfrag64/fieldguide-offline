@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-text="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FieldGuide Offline: Survival and Emergency Reference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="#/home" aria-label="FieldGuide Offline home">
+      <svg viewBox="0 0 64 64" class="brand-icon" aria-hidden="true"><path d="M32 58 C32 40 32 26 32 12" stroke="currentColor" stroke-width="4" fill="none"/><path d="M32 44 C14 44 8 30 10 14 C28 16 34 28 32 44 Z" fill="currentColor" opacity=".7"/><path d="M32 34 C50 34 56 20 54 6 C36 8 30 20 32 34 Z" fill="currentColor"/></svg>
+      <span class="brand-text">FieldGuide <small>Offline</small></span>
+    </a>
+    <div class="search-wrap" role="search">
+      <label class="sr-only" for="search">Search</label>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search: ibuprofen, go bag, tornado, compass..." autocomplete="off" spellcheck="false" aria-controls="search-results" aria-expanded="false">
+      <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+      <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="toggles">
+      <div class="toggle-group" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="light" aria-pressed="true" title="Light theme">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark theme">Dark</button>
+        <button type="button" data-theme-set="night" aria-pressed="false" title="Night red theme preserves night vision">Night Red</button>
+      </div>
+      <div class="toggle-group" role="group" aria-label="Text size">
+        <button type="button" data-text-set="normal" aria-pressed="true">A</button>
+        <button type="button" data-text-set="large" aria-pressed="false" class="a-large">A</button>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Main sections">
+    <div class="tab-row">
+      <a href="#/home" data-tab="home" class="tab-home">Home / Emergency</a>
+      <div class="tab-group" role="group" aria-label="Health and First Aid">
+        <span class="tab-group-label">Health</span>
+        <a href="#/meds" data-tab="meds">OTC Alternatives</a>
+        <a href="#/firstaid" data-tab="firstaid">First Aid</a>
+        <a href="#/plants" data-tab="plants">Plant Medicine</a>
+      </div>
+      <div class="tab-group" role="group" aria-label="Survival Skills">
+        <span class="tab-group-label">Skills</span>
+        <a href="#/fire" data-tab="fire">Fire</a>
+        <a href="#/water" data-tab="water">Water &amp; Shelter</a>
+        <a href="#/knots" data-tab="knots">Knots</a>
+        <a href="#/navigation" data-tab="navigation">Navigation</a>
+      </div>
+    </div>
+    <div class="tab-row">
+      <div class="tab-group" role="group" aria-label="Preparedness and Home Safety">
+        <span class="tab-group-label">Preparedness</span>
+        <a href="#/gobag" data-tab="gobag">Go Bag</a>
+        <a href="#/food" data-tab="food">Food Storage</a>
+        <a href="#/sanitation" data-tab="sanitation">Sanitation</a>
+        <a href="#/utilities" data-tab="utilities">Utilities &amp; Heating</a>
+        <a href="#/comms" data-tab="comms">Comms &amp; Radio</a>
+        <a href="#/weather" data-tab="weather">Severe Weather</a>
+        <a href="#/family" data-tab="family">Family Card</a>
+      </div>
+      <a href="#/tools" data-tab="tools">Calculators &amp; Tools</a>
+    </div>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer">
+  <p><strong>Medical disclaimer:</strong> FieldGuide Offline is a general reference for emergencies when professional help is delayed. It is not a substitute for trained medical care. Call 911 or your local emergency number whenever you can. Never eat or use a wild plant unless you are 100% sure of its identity.</p>
+  <p>Works fully offline. Keep a printed copy of key pages if you can.</p>
+</footer>
+<noscript><p class="noscript">This guide needs JavaScript turned on in your browser.</p></noscript>
+<script src="data/medications.js"></script>
+<script src="data/first_aid.js"></script>
+<script src="data/plants.js"></script>
+<script src="data/fire.js"></script>
+<script src="data/water_shelter.js"></script>
+<script src="data/knots.js"></script>
+<script src="data/food_storage.js"></script>
+<script src="data/gobag.js"></script>
+<script src="data/sanitation.js"></script>
+<script src="data/utilities.js"></script>
+<script src="data/comms.js"></script>
+<script src="data/navigation.js"></script>
+<script src="data/weather.js"></script>
+<script src="data/bites_rashes.js"></script>
+<script src="app.js"></script>
+<script src="phase3.js"></script>
+</body>
+</html>
